@@ -48,6 +48,7 @@ services:
       - ecs-data:/var/cs
       - ecs-config:/etc/1C
       - ecs-services:/etc/init.d
+      - ecs-defaults:/etc/default/1C/1CE
 
   janus:
     build:
@@ -121,7 +122,12 @@ volumes:
       type: none
       o: bind
       device: /opt/colab-data/ecs-services
-
+  ecs-defaults:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/colab-data/ecs-defaults
   janus-records:
     driver: local
     driver_opts:

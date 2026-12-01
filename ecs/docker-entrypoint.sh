@@ -39,6 +39,10 @@ EOF
   touch /var/cs/.initialized
 fi
 
+rm -f /var/cs/hc_instance/daemon.pid \
+      /var/cs/es_instance/daemon.pid \
+      /var/cs/cs_instance/daemon.pid
+
 "$RING" hazelcast --instance hc_instance service start --init-system sysv
 "$RING" elasticsearch --instance es_instance service start --init-system sysv
 "$RING" cs --instance cs_instance service start --init-system sysv
