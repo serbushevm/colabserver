@@ -21,6 +21,10 @@ RUN mkdir /tmp/1c_cs \
     && ./1ce-installer-cli install --ignore-signature-warnings \
     && rm -rf /tmp/1c_cs /tmp/1c_cs.tar.gz
 
+RUN useradd -r -m hc_user \
+    && useradd -r -m es_user \
+    && useradd -r -m cs_user
+
 COPY ecs/docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

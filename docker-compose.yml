@@ -44,6 +44,10 @@ services:
       - "8087:8087"
     volumes:
       - ecs-data:/var/cs
+      - ecs-config:/etc/1C
+      - ecs-data:/var/cs
+      - ecs-config:/etc/1C
+      - ecs-services:/etc/init.d
 
   janus:
     build:
@@ -82,7 +86,6 @@ services:
       curl -fsS -u admin:admin -H "Content-Type: application/json" -X POST
       -d "{\"url\":\"http://janus:8188/janus/\",\"name\":\"Janus 1\",\"confereeLimit\":1000,\"enabled\":true}"
       http://localhost:8087/admin/media_server || true'
-
 volumes:
   postgres-data:
     driver: local
@@ -90,18 +93,35 @@ volumes:
       type: none
       o: bind
       device: /opt/colab-data/postgres
+
   minio-data:
     driver: local
     driver_opts:
       type: none
       o: bind
       device: /opt/colab-data/minio
+
   ecs-data:
     driver: local
     driver_opts:
       type: none
       o: bind
       device: /opt/colab-data/ecs
+
+  ecs-config:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/colab-data/ecs-config
+
+  ecs-services:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/colab-data/ecs-services
+
   janus-records:
     driver: local
     driver_opts:
